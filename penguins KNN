@@ -1,0 +1,299 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOgdNh8Js+qU0bZQr5H3752",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/deivanayakisubramanian-star/MedicineRestockManagementSystem/blob/main/penguins%20KNN\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "tKMf2wG7HyaJ"
+      },
+      "outputs": [],
+      "source": [
+        "import pandas as pd"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import seaborn as sns; from sklearn.utils import Bunch; load_penguins = lambda: Bunch(data=sns.load_dataset('penguins').dropna().iloc[:, 2:6].values, target=sns.load_dataset('penguins').dropna()['species'].astype('category').cat.codes.values, target_names=sns.load_dataset('penguins').dropna()['species'].unique())"
+      ],
+      "metadata": {
+        "id": "sxMu3k__IT-i"
+      },
+      "execution_count": 30,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "penguins=load_penguins()\n",
+        "x=penguins.data\n",
+        "y=penguins.target\n",
+        "print(\"Dataset loaded successfully\")\n",
+        "print(\"penguins categories:\",penguins.target_names)\n",
+        "print(\"first five records:\")\n",
+        "print(penguins.data[:5])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "QLttK9uVM6Wp",
+        "outputId": "05136aeb-75db-447f-96a7-94f174ee3c2f"
+      },
+      "execution_count": 31,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Dataset loaded successfully\n",
+            "penguins categories: ['Adelie' 'Chinstrap' 'Gentoo']\n",
+            "first five records:\n",
+            "[[  39.1   18.7  181.  3750. ]\n",
+            " [  39.5   17.4  186.  3800. ]\n",
+            " [  40.3   18.   195.  3250. ]\n",
+            " [  36.7   19.3  193.  3450. ]\n",
+            " [  39.3   20.6  190.  3650. ]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from sklearn.model_selection import train_test_split\n",
+        "x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)\n",
+        "print(\"Training Records:\",len(x_train))\n",
+        "print(\"Testing Records:\",len(x_test))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PXgwFOrmOfG_",
+        "outputId": "2530b660-7d23-4744-ee1e-9f7a6f427d5c"
+      },
+      "execution_count": 47,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Training Records: 266\n",
+            "Testing Records: 67\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from sklearn.preprocessing import StandardScaler\n",
+        "scaler=StandardScaler()\n",
+        "x_train=scaler.fit_transform(x_train)\n",
+        "x_test=scaler.transform(x_test)\n",
+        "print(\"Feature Scaling Completed\")\n",
+        "knn=KNeighborsClassifier(n_neighbors=3)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "JH5sIZkPQh8Q",
+        "outputId": "cc10aa63-f43b-4b3d-a1c4-9b9d22ee177b"
+      },
+      "execution_count": 34,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Feature Scaling Completed\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "knn=KNeighborsClassifier(n_neighbors=3)\n",
+        "print(\"KNN Model Created Successfully\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "zfxT0sZJQQ8n",
+        "outputId": "4cb1e3ea-d793-4d22-c646-ef969f12be84"
+      },
+      "execution_count": 35,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "KNN Model Created Successfully\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "knn.fit(x_train,y_train)\n",
+        "print(\"Model Training Completed\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RUcSTSO4Rpto",
+        "outputId": "772c1f29-f764-4c00-ac7b-8d4d3508aea7"
+      },
+      "execution_count": 36,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Model Training Completed\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "y_pred=knn.predict(x_test)\n",
+        "print(\"Predicted categories:\")\n",
+        "print(y_pred)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "q5A9Q_R4RzDt",
+        "outputId": "2d3cb815-97c8-473f-f5ef-f640d010a7a6"
+      },
+      "execution_count": 48,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Predicted categories:\n",
+            "[2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2\n",
+            " 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"Actual Values:\")\n",
+        "print(y_test)\n",
+        "print(\"Predicted Values:\")\n",
+        "print(y_pred)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hRk5Z7-_SCdk",
+        "outputId": "3dd121e2-6595-4512-947e-c5f8c8192a60"
+      },
+      "execution_count": 49,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Actual Values:\n",
+            "[0 2 0 1 0 2 2 1 1 1 0 0 2 0 2 0 0 1 0 2 0 0 2 1 0 0 2 2 1 2 1 2 0 0 2 2 1\n",
+            " 2 0 0 0 0 1 1 0 0 2 0 0 2 0 2 2 0 0 2 0 0 1 1 2 2 2 0 0 2 0]\n",
+            "Predicted Values:\n",
+            "[2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2\n",
+            " 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "accuracy=accuracy_score(y_test,y_pred)\n",
+        "print(\"Model Accuracy:\",accuracy*100,\"%\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_lxfkGgjSi-d",
+        "outputId": "98f9769d-91e2-4699-fd2c-05a64e0455bd"
+      },
+      "execution_count": 50,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Model Accuracy: 34.32835820895522 %\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "new_penguins=[[5.1,3.5,1.4,0.2]]\n",
+        "new_penguins_scaled=scaler.transform(new_penguins)\n",
+        "prediction=knn.predict(new_penguins_scaled)\n",
+        "print(\"Predicted penguins:\",penguins.target_names[prediction[0]])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PukOlivVS0uk",
+        "outputId": "298c3840-83e3-4dac-f4ed-34cb57cb5f5b"
+      },
+      "execution_count": 51,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Predicted penguins: Adelie\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
